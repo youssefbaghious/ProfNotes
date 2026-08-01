@@ -203,7 +203,7 @@ async function enregistrerAbsences() {
 
     // Enregistrer les nouvelles absences
     await DB.absences.insererAbsences(absences);
-    afficherNotification('Feuille d\'appel sauvegardée', 'success');
+    afficherNotification('Séance sauvegardée', 'success');
 
     // Réinitialiser l'interface
     cacherSaisie();
