@@ -53,7 +53,6 @@ DB.professeurs = {
         nom: supplement.nom || '',
         prénom: supplement.prénom || '',
         email: email,
-        filière: supplement.filière || ''
       });
       if (!profCréé) throw new Error('Erreur création profil');
       sessionStorage.setItem('professeur', JSON.stringify(profCréé));
@@ -81,7 +80,6 @@ DB.professeurs = {
         nom: supplement.nom || '',
         prénom: supplement.prénom || '',
         email: email,
-        filière: supplement.filière || ''
       });
       if (!profCréé2) throw new Error('Erreur création profil');
       sessionStorage.setItem('professeur', JSON.stringify(profCréé2));
