@@ -21,8 +21,6 @@ CREATE TABLE classes (
   nom           VARCHAR(100) NOT NULL,
   filière       VARCHAR(100) DEFAULT NULL,
   coefficient   NUMERIC(4,2) NOT NULL DEFAULT 1.00,
-  créé_le       TIMESTAMP DEFAULT NOW(),
-  modifie_le    TIMESTAMP DEFAULT NOW()
 );
 
 -- Table : étudiants
@@ -32,9 +30,7 @@ CREATE TABLE étudiants (
   nom             VARCHAR(100) NOT NULL,
   prénom          VARCHAR(100) NOT NULL,
   cne             VARCHAR(10) NOT NULL UNIQUE,
-  filière         VARCHAR(100) DEFAULT NULL,
-  créé_le         TIMESTAMP DEFAULT NOW(),
-  modifie_le      TIMESTAMP DEFAULT NOW(),
+  filière         VARCHAR(100) NOT NULL,
   CONSTRAINT étudiants_cne_verification CHECK (cne ~ '^[A-Z][0-9]{9}$')
 );
 
@@ -46,7 +42,7 @@ CREATE TABLE notes (
   valeur          NUMERIC(5,2) NOT NULL,
   coefficient     NUMERIC(4,2) NOT NULL DEFAULT 1.00,
   type            VARCHAR(50) NOT NULL DEFAULT 'Contrôle',
-  semestre        VARCHAR(20) DEFAULT NULL,
+  semestre        VARCHAR(20) NOT NULL,
   commentaire     TEXT DEFAULT NULL,
   date_saisie     TIMESTAMP DEFAULT NOW(),
   modifie_le      TIMESTAMP DEFAULT NOW(),
